@@ -1,12 +1,12 @@
----
 - name: Deploy Tech Fest Site
   hosts: web
   become: true
   tasks:
-    - name: Update apt cache
+    - name: Update and upgrade packages
       apt:
-        update_cache: yes
+        update_cache: true
         cache_valid_time: 3600
+        upgrade: dist
 
     - name: Install Nginx
       apt:
@@ -17,11 +17,28 @@
       copy:
         dest: /var/www/html/index.html
         content: |
-          <h1>FJWU Tech Fest</h1>
-          <p>Host: {{ ansible_hostname }}</p>
+          <!DOCTYPE html>
+          <html>
+          <head>
+            <meta charset="utf-8">
+            <title>FJWU Tech Fest</title>
+            <style>
+              body { font-family: Arial; background: #1b1f3b; color: white; text-align: center; padding: 40px; }
+              .card { background: white; color: #1b1f3b; display: inline-block; width: 200px; margin: 10px; padding: 20px; border-radius: 10px; }
+            </style>
+          </head>
+          <body>
+            <h1>FJWU Tech Fest</h1>
+            <p>Department of Software Engineering</p>
+            <div class="card"><h3>Coding Competition</h3><p>Solve and win</p></div>
+            <div class="card"><h3>Project Exhibition</h3><p>Show your ideas</p></div>
+            <div class="card"><h3>Gaming Arena</h3><p>Play and compete</p></div>
+            <p>Served by host: <b>{{ ansible_facts['hostname'] }}</b></p>
+          </body>
+          </html>
 
     - name: Start Nginx
       service:
         name: nginx
         state: started
-        enabled: yes
+        enabled: true
