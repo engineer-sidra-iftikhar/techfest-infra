@@ -1,0 +1,21 @@
+{
+  "server_public_ips": {
+    "sensitive": false,
+    "type": [
+      "tuple",
+      [
+        "string",
+        "string"
+      ]
+    ],
+    "value": [
+      "100.27.17.212",
+      "13.222.28.142"
+    ]
+  },
+  "website_url": {
+    "sensitive": false,
+    "type": "string",
+    "value": "http://techfest-alb-934773670.us-east-1.elb.amazonaws.com"
+  }
+}
